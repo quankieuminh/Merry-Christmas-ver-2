@@ -2,11 +2,11 @@
 // 1. CẤU HÌNH CÁ NHÂN HÓA DÀNH CHO CRUSH (SỬA Ở ĐÂY)
 // ========================================================
 const CONFIG = {
-  crushName: "Minh Anh", 
-  letterTitle: "Gửi Minh Anh nhân dịp Giáng sinh 2026,",
+  crushName: "Huyền cutii", 
+  letterTitle: "Gửi em nhân dịp Giáng sinh 2026,",
   letterBody:
-    "Giáng sinh lại về rồi! Trời dạo này trở lạnh hơn, cậu nhớ mặc ấm và giữ gìn sức khỏe nhé.\n\nNoel này nếu cậu chưa đi ngắm cây thông ở đâu thì tớ chuẩn bị tạm cho cậu một cây bằng code này nhé. Chúc cậu một mùa Noel thật bình an, vui vẻ và lúc nào cũng giữ được nụ cười rạng rỡ như bây giờ!\n\nMerry Christmas! 🎄",
-  finaleSubText: "Dành riêng cho Minh Anh ✨"
+    "Giáng sinh lại về rồi! Trời dạo này trở lạnh hơn, em nhớ mặc ấm và giữ gìn sức khỏe nhé.\n\nNoel này nếu em chưa đi ngắm cây thông ở đâu thì anh chuẩn bị tạm cho cậu một cây bằng code này nhé. Chúc em một mùa Noel thật bình an, vui vẻ và lúc nào cũng giữ được nụ cười rạng rỡ như bây giờ!\n\nMerry Christmas! 🎄",
+  finaleSubText: "Dành riêng cho Huỳnn"
 };
 
 document.getElementById("crush-name-top").textContent = CONFIG.crushName;
