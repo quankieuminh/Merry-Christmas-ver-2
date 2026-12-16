@@ -1,0 +1,332 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  overscroll-behavior: none;
+  touch-action: none;
+}
+
+body {
+  font-family: 'Quicksand', sans-serif;
+  background: radial-gradient(circle at 50% 52%, #11354d 0%, #0b1c3d 42%, #061029 100%);
+  color: #fff;
+  position: relative;
+}
+
+#scene-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 15;
+  pointer-events: none;
+  touch-action: none;
+}
+
+body.interactive-canvas #scene-canvas {
+  pointer-events: auto;
+}
+
+/* Nút bật/tắt nhạc */
+.music-pill {
+  position: fixed;
+  bottom: calc(18px + env(safe-area-inset-bottom));
+  left: calc(18px + env(safe-area-inset-left));
+  z-index: 30;
+  background: rgba(255, 255, 255, 0.85);
+  color: #334155;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-family: inherit;
+  font-weight: 600;
+  font-size: 0.85rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
+}
+
+.music-pill .dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #f43f5e;
+}
+
+.music-pill.playing .dot {
+  background: #10b981;
+  box-shadow: 0 0 8px #10b981;
+}
+
+/* Hướng dẫn phía trên */
+.top-guide {
+  position: fixed;
+  top: calc(36px + env(safe-area-inset-top));
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90%;
+  text-align: center;
+  z-index: 20;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.6s ease;
+}
+
+.top-guide.active {
+  opacity: 1;
+}
+
+.top-guide h2 {
+  font-size: 1.25rem;
+  color: #fde047;
+  text-shadow: 0 0 12px rgba(253, 224, 71, 0.45);
+  margin-bottom: 6px;
+}
+
+.top-guide p {
+  font-size: 0.92rem;
+  color: #e2e8f0;
+}
+
+/* Gợi ý dưới đáy Bước 2 */
+.bottom-hint {
+  position: fixed;
+  bottom: calc(28px + env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90%;
+  text-align: center;
+  z-index: 20;
+  color: #fde047;
+  font-weight: 600;
+  font-size: 0.95rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.6s ease;
+}
+
+.bottom-hint.show {
+  opacity: 1;
+}
+
+/* Lớp phủ màn hình */
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 16px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.7s ease;
+}
+
+.overlay.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Thiệp xanh rêu thẫm trong mờ (Bước 3) */
+.glass-card {
+  background: rgba(11, 41, 29, 0.86);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1.5px solid rgba(46, 133, 85, 0.7);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+  border-radius: 22px;
+  padding: 32px 28px;
+  width: 92%;
+  max-width: 520px;
+  max-height: 82dvh;
+  overflow-y: auto;
+  text-align: center;
+}
+
+.glass-card h2 {
+  color: #f3d266;
+  font-size: 1.45rem;
+  line-height: 1.45;
+  margin-bottom: 20px;
+  font-weight: 700;
+}
+
+.glass-card p {
+  color: #f4f7f5;
+  font-size: 1.05rem;
+  line-height: 1.8;
+  text-align: left;
+  min-height: 120px;
+  white-space: pre-line;
+}
+
+/* Nút Vàng Kim Kính Mờ */
+.magic-btn {
+  position: relative;
+  overflow: hidden;
+  margin-top: 26px;
+  background: rgba(243, 210, 102, 0.14);
+  color: #f3d266;
+  border: 1.5px solid rgba(243, 210, 102, 0.65);
+  padding: 12px 30px;
+  border-radius: 999px;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 0.98rem;
+  letter-spacing: 0.4px;
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  box-shadow: 0 0 20px rgba(243, 210, 102, 0.18);
+  transition: opacity 0.5s ease, transform 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+}
+
+.magic-btn.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.magic-btn:hover {
+  background: rgba(243, 210, 102, 0.26);
+  box-shadow: 0 0 28px rgba(243, 210, 102, 0.4);
+  transform: translateY(-2px);
+}
+
+.magic-btn:active {
+  transform: scale(0.96);
+}
+
+.magic-btn::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+  transform: skewX(-25deg);
+  animation: shimmerBtn 3s infinite;
+}
+
+@keyframes shimmerBtn {
+  0%, 65% { left: -100%; }
+  100% { left: 160%; }
+}
+
+/* Tiêu đề & chữ trên đồi tuyết màn kết (Bước 4) */
+.finale-header {
+  position: fixed;
+  top: calc(26px + env(safe-area-inset-top));
+  text-align: center;
+  width: 92%;
+  pointer-events: none;
+}
+
+.finale-header h1 {
+  font-family: 'Cinzel', serif;
+  font-style: italic;
+  font-size: 2rem;
+  letter-spacing: 2px;
+  color: #fef08a;
+  text-shadow: 0 0 14px rgba(253, 224, 71, 0.75);
+  margin-bottom: 4px;
+}
+
+.finale-header p {
+  font-size: 0.95rem;
+  color: #e2e8f0;
+  opacity: 0.9;
+}
+
+.video-bottom-hint {
+  position: fixed;
+  bottom: calc(18px + env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  text-align: center;
+  z-index: 25;
+  color: #1e293b;
+  font-weight: 700;
+  font-size: 0.95rem;
+  pointer-events: none;
+}
+
+/* Tối ưu riêng cho màn hình điện thoại */
+@media (max-width: 480px) {
+  .music-pill {
+    bottom: calc(14px + env(safe-area-inset-bottom));
+    left: calc(12px + env(safe-area-inset-left));
+    padding: 6px 12px;
+    font-size: 0.78rem;
+  }
+
+  .top-guide {
+    top: calc(24px + env(safe-area-inset-top));
+    width: 92%;
+  }
+
+  .top-guide h2 {
+    font-size: 1.08rem;
+    line-height: 1.35;
+  }
+
+  .top-guide p {
+    font-size: 0.85rem;
+  }
+
+  .bottom-hint {
+    bottom: calc(56px + env(safe-area-inset-bottom));
+    font-size: 0.88rem;
+  }
+
+  .glass-card {
+    padding: 24px 20px;
+    border-radius: 18px;
+  }
+
+  .glass-card h2 {
+    font-size: 1.22rem;
+    margin-bottom: 14px;
+  }
+
+  .glass-card p {
+    font-size: 0.95rem;
+    line-height: 1.7;
+    min-height: 100px;
+  }
+
+  .magic-btn {
+    margin-top: 20px;
+    padding: 10px 24px;
+    font-size: 0.92rem;
+  }
+
+  .finale-header h1 {
+    font-size: 1.45rem;
+    letter-spacing: 1.5px;
+  }
+
+  .finale-header p {
+    font-size: 0.85rem;
+  }
+
+  .video-bottom-hint {
+    bottom: calc(48px + env(safe-area-inset-bottom));
+    font-size: 0.85rem;
+  }
+}

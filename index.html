@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Merry Christmas </title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:ital,wght@0,700;1,700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Nền Canvas: Bầu trời sao tuyết + Bắt 5 bông tuyết + Cây thông Vàng-Đỏ + Cây thông Video -->
+  <canvas id="scene-canvas"></canvas>
+
+  <!-- Nút Nhạc nền góc trái dưới -->
+  <audio id="bg-music" loop>
+    <source src="music.mp3" type="audio/mpeg" />
+  </audio>
+  <button id="music-btn" class="music-pill">
+    <span class="dot"></span> <span id="music-text">Play Music</span>
+  </button>
+
+  <!-- BƯỚC 1: GỢI Ý BẮT 5 BÔNG TUYẾT PHÉP THUẬT -->
+  <header id="catch-guide" class="top-guide active">
+    <h2>Có một điều bất ngờ nhỏ dành cho <span id="crush-name-top">cậu</span> ✨</h2>
+    <p id="catch-progress">Hãy click để bắt đủ 5 bông tuyết phát sáng nhé (0/5)</p>
+  </header>
+
+  <!-- BƯỚC 2: GỢI Ý CHẠM VÀO CÂY THÔNG VÀNG - ĐỎ -->
+  <div id="tree1-hint" class="bottom-hint">
+    Chạm vào cây thông ánh kim để mở lời chúc nhé 🎄
+  </div>
+
+  <!-- BƯỚC 3: TẤM THIỆP XANH RÊU THẪM GÕ CHỮ -->
+  <section id="letter-screen" class="overlay">
+    <div class="glass-card">
+      <h2 id="letter-title">Gửi cậu,</h2>
+      <p id="letter-body"></p>
+      <button id="open-finale-btn" class="magic-btn">
+        <span>Nhận món quà cuối ✨</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- BƯỚC 4: MÀN KẾT CÂY THÔNG XANH & ĐÀN BƯỚM (GIỐNG VIDEO) -->
+  <section id="finale-screen" class="overlay">
+    <div class="finale-header">
+      <h1 id="finale-title">MERRY CHRISTMAS</h1>
+      <p id="finale-sub">Dành riêng cho Minh Anh ✨</p>
+    </div>
+    <div id="video-tree-hint" class="video-bottom-hint">
+      Chạm vào cây thông nhé 🎄
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
